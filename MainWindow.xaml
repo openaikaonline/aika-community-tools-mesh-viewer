@@ -1,0 +1,37 @@
+﻿<Window x:Class="Mesh_Viewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Mesh_Viewer" xmlns:helix="http://helix-toolkit.org/wpf"
+        mc:Ignorable="d"
+        Title="#DarkNight Mesh Viewer" Height="600" Width="900" Loaded="Window_Loaded">
+    <Grid>
+        <Grid HorizontalAlignment="Left" Margin="150,0,0,0" Width="750" Background="#FFC3C3C3">
+            <helix:HelixViewport3D x:Name="viewPort3d" ZoomExtentsWhenLoaded="true" ShowCoordinateSystem="True" IsMoveEnabled="True">
+                <!-- Remember to add light to the scene -->
+                <helix:DefaultLights/>
+            </helix:HelixViewport3D>
+        </Grid>
+        <Grid HorizontalAlignment="Left" Width="150">
+            <Button Content="Open File" HorizontalAlignment="Center" Margin="0,80,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.737,-3.402" Width="130" Height="28" Click="Button_Click"/>
+            <TextBox x:Name="txtFileName" TextWrapping="Wrap" Margin="0,30,0,0" Text="Open a file..." Width="128" VerticalAlignment="Top" HorizontalAlignment="Center" Height="25" IsEnabled="False"/>
+            <Label Content="File Name:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top" Width="128"/>
+            <GroupBox x:Name="gpModelInfo" Header="Model Info" Margin="5,122,5,90">
+                <Grid>
+                    <Label x:Name="lblVerticesCount" Content="0" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" Height="26" Margin="0,26,0,0"/>
+                    <Label Content="Vertices count:" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" FontWeight="Bold"/>
+                    <Label x:Name="lblTrianglesCount" Content="0" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" Height="26" Margin="0,75,0,0"/>
+                    <Label Content="Triangles count:" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" FontWeight="Bold" Height="27" Margin="0,52,0,0"/>
+                    <Label x:Name="lblChunkSize" Content="0" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" Height="26" Margin="0,124,0,0"/>
+                    <Label Content="Chunk size:" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" FontWeight="Bold" Height="27" Margin="0,101,0,0"/>
+                    <Label x:Name="lblBonesCount" Content="0" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" Height="26" Margin="0,173,0,0"/>
+                    <Label Content="Bones count:" HorizontalAlignment="Center" VerticalAlignment="Top" Width="128" RenderTransformOrigin="0.5,2.391" FontWeight="Bold" Height="27" Margin="0,150,0,0"/>
+                </Grid>
+            </GroupBox>
+            <Button x:Name="BtnExport" Content="Export" HorizontalAlignment="Center" Margin="0,508,0,0" VerticalAlignment="Top" Width="140" Height="36" Click="BtnExport_Click"/>
+
+
+        </Grid>
+    </Grid>
+</Window>
